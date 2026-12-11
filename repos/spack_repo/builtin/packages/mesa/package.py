@@ -172,6 +172,10 @@ class Mesa(MesonPackage):
 
     patch("0001-disable-gallivm-coroutine-for-libllvm15.patch", when="@22.1.2:22.3 ^libllvm@15")
 
+    # Fix Mesa's C11 threads conflicting with declarations exposed by stdlib.h in glibc 2.42.
+    # It is fixed in mesa 26.0.0 https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/38298/diffs.
+    patch("fix-conflicting-c11-threads-glibc-2.42.patch", when="@25.0.5")
+
     def url_for_version(self, version):
         if version < Version("23"):
             url = "https://archive.mesa3d.org/older-versions/{0}.x/mesa-{1}.tar.xz"
