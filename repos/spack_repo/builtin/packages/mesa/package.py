@@ -174,7 +174,7 @@ class Mesa(MesonPackage):
 
     # Fix Mesa's C11 threads conflicting with declarations exposed by stdlib.h in glibc 2.42.
     # It is fixed in mesa 26.0.0 https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/38298/diffs.
-    patch("fix-conflicting-c11-threads-glibc-2.42.patch", when="@25.0.5")
+    patch("fix-conflicting-c11-threads-glibc-2.42.patch", when="@23.2.1:25.2.6")
 
     def url_for_version(self, version):
         if version < Version("23"):
